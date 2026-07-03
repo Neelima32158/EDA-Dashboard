@@ -15,3 +15,17 @@ print(df.shape)
 #summary
 print("\nSummary:")
 print(df.describe(include='all'))
+#check missing values
+print("\n missing values")
+print(df.isnull().sum())
+# Fill missing values in object columns with 'Unknown'
+for col in df.select_dtypes(include="object").columns:
+    df[col] = df[col].fillna("Unknown")
+#check duplicate records
+print("\n duplicate records")
+print(df.duplicated().isnull())
+#remove duplicates
+df.drop_duplicates(inplace=True)
+df.to_csv("netflix_titles_cleaned.csv", index=False)
+
+print("\nCleaned dataset saved successfully!")
